@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreatywny Projekt Piękna - BodyLove®</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for speed and weight -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-pink': '#FFD1DC',
+                        'brand-dark': '#2D3436',
+                        'brand-red': '#FF0000',
+                    },
+                    fontFamily: {
+                        sora: ['Sora', 'sans-serif'],
+                        maven: ['Maven Pro', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+        .messenger-status {
+            position: relative;
+            display: inline-block;
+        }
+        .messenger-status::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: #42b72a;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            scrollbar-width: none;
+        }
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-item {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+        }
+        .infinite-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '27211573261764330');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body class="bg-brand-pink font-maven text-brand-dark overflow-x-hidden">
+
+    <!-- Top Bar -->
+    <div class="bg-white/80 backdrop-blur-md py-3 px-4 sticky top-0 z-50 shadow-sm border-b border-white/20">
+        <div class="max-w-screen-xl mx-auto flex flex-col items-center gap-2 text-center">
+            <p class="text-xs sm:text-sm font-semibold text-brand-dark uppercase tracking-wide">
+                Limitowana oferta dla 10 pierwszych Kobiet z Rzeszowa i okolic!
+            </p>
+            <button onclick="scrollToContact()" class="bg-brand-red text-white font-sora font-bold py-1 px-6 rounded-full text-xs animate-blink uppercase shadow-lg">
+                Odbierz promocję
+            </button>
+        </div>
+    </div>
+
+    <!-- Above the Fold -->
+    <section class="min-h-[100vh] flex flex-col items-center justify-center px-6 py-10 relative overflow-hidden">
+        <!-- Decor element -->
+        <div class="absolute -top-20 -left-20 w-64 h-64 bg-white/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-white/20 rounded-full blur-3xl"></div>
+
+        <div class="z-10 text-center max-w-lg">
+            <!-- Messenger Logo / Photo - UPDATED WITH USER PHOTO -->
+            <div class="messenger-status mb-6">
+                <img src="https://i.imgur.com/vHq9364.jpeg" alt="Katarzyna Lachowicz" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl bg-white" onerror="this.src='https://ui-avatars.com/api/?name=KL&background=fff&color=ffb6c1'">
+            </div>
+            
+            <h2 class="font-sora text-sm font-semibold opacity-80 mb-2 uppercase tracking-tighter">Kreatywny Projekt Piękna - Katarzyna Lachowicz</h2>
+            <h1 class="font-sora text-4xl sm:text-5xl font-extrabold mb-4 leading-tight">
+                MODELOWANIE SYLWETKI <br> <span class="text-white drop-shadow-sm">BodyLove®</span>
+            </h1>
+            
+            <div class="glass p-6 rounded-3xl mb-8 shadow-2xl">
+                <p class="text-xl font-bold text-brand-dark mb-2">Płaski Brzuch - 12/25 cm w obwodach ciała po 1-szym zabiegu!</p>
+                <p class="text-md font-medium opacity-90 italic">Z Twoją metamorfozą zdążymy do lata 2026!</p>
+            </div>
+
+            <!-- Social Proof Avatars -->
+            <div class="mb-10">
+                <p class="text-xs font-semibold mb-4 opacity-70">Pomogliśmy ponad 145+ Kobietom z Rzeszowa i okolic 👇</p>
+                <div class="flex justify-center -space-x-3 overflow-hidden">
+                    <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/0TfN0lO.png" alt="Klientka 1">
+                    <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/10oqnhg.png" alt="Klientka 2">
+                    <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/IVFPXRn.png" alt="Klientka 3">
+                    <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/mLd6pfC.png" alt="Klientka 4">
+                    <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/xCAqDdT.png" alt="Klientka 5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="py-16 bg-white/30 backdrop-blur-sm">
+        <div class="px-6 text-center mb-8">
+            <h3 class="font-sora text-2xl font-bold mb-2 text-brand-dark">Efekty metamorfozy moich klientek 👇</h3>
+            <p class="text-sm opacity-70">Przesuń w lewo aby zobaczyć wszystkie efekty</p>
+        </div>
+
+        <div class="carousel-container px-6 pb-10">
+            <!-- Items remain the same as previous version -->
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/7b4GmL3.png" class="w-full h-[400px] object-cover" alt="Katarzyna 43 lata">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Katarzyna, 43 lata</p>
+                        <p class="text-xs opacity-70 italic">Wyraźne wymodelowanie talii i redukcja tkanki tłuszczowej.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/8QUSLYz.png" class="w-full h-[400px] object-cover" alt="Weronika 29 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Weronika, 29 lat</p>
+                        <p class="text-xs opacity-70 italic">Płaski brzuch i ujędrnienie skóry w rekordowym czasie.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/IhFel1H.png" class="w-full h-[400px] object-cover" alt="Barbara 36 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Barbara, 36 lat</p>
+                        <p class="text-xs opacity-70 italic">Spektakularne zmniejszenie obwodów w biodrach i brzuchu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/wBXz2Z5.png" class="w-full h-[400px] object-cover" alt="Monika 25 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Monika, 25 lat</p>
+                        <p class="text-xs opacity-70 italic">Młodzieńcza sylwetka bez śladu uporczywego cellulitu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/IXnMhqU.png" class="w-full h-[400px] object-cover" alt="Iwona 57 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Iwona, 57 lat</p>
+                        <p class="text-xs opacity-70 italic">Intensywny lifting i odmłodzenie linii ciała u dojrzałej kobiety.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/lPFF8FM.png" class="w-full h-[400px] object-cover" alt="Iza 27 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Iza, 27 lat</p>
+                        <p class="text-xs opacity-70 italic">Perfekcyjne wyrzeźbienie sylwetki przed sezonem letnim.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/N2J5UOK.png" class="w-full h-[400px] object-cover" alt="Ewelina 32 lata">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Ewelina, 32 lata</p>
+                        <p class="text-xs opacity-70 italic">Skuteczna walka z zastojami wodnymi i poprawa elastyczności.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/BDEBcpK.png" class="w-full h-[400px] object-cover" alt="Angelika 39 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Angelika, 39 lat</p>
+                        <p class="text-xs opacity-70 italic">Znaczna redukcja cellulitu i wygładzenie struktury skóry.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/oKfLaqe.png" class="w-full h-[400px] object-cover" alt="Angelika 53 lata">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Angelika, 53 lata</p>
+                        <p class="text-xs opacity-70 italic">Odchudzanie na leżąco - efekty widoczne gołym okiem.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/czEAVRr.png" class="w-full h-[400px] object-cover" alt="Ewa 48 lat">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Ewa, 48 lat</p>
+                        <p class="text-xs opacity-70 italic">Rewelacyjne rezultaty drenażu i wysmuklenia ud.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/AD0kpv8.png" class="w-full h-[400px] object-cover" alt="Eliza 43 lata">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Eliza, 43 lata</p>
+                        <p class="text-xs opacity-70 italic">Głęboka regeneracja tkanek i odczuwalna lekkość ciała.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
+                    <img src="https://imgur.com/vDazQpE.png" class="w-full h-[400px] object-cover" alt="Sara 23 lata">
+                    <div class="p-4 text-center">
+                        <p class="font-bold">Sara, 23 lata</p>
+                        <p class="text-xs opacity-70 italic">Likwidacja obrzęków i błyskawiczne wyrównanie sylwetki.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 flex justify-center mt-6">
+            <button onclick="scrollToContact()" class="w-full max-w-xs bg-white text-brand-dark font-sora font-bold py-4 rounded-2xl shadow-xl hover:scale-105 transition-transform uppercase tracking-widest text-sm border-2 border-brand-pink/50">
+                Odbierz limitowaną promocję
+            </button>
+        </div>
+    </section>
+
+    <!-- Testimonials, Problems, Description and Benefits sections remain unchanged -->
+    <section class="py-20 bg-brand-dark text-white overflow-hidden">
+        <div class="px-6 mb-10 text-center">
+            <p class="max-w-md mx-auto opacity-90 italic">Specjalizuję się w modelowaniu sylwetki od lat i pomogłam już setkom Kobiet z Rzeszowa i okolic uzyskać upragnioną sylwetkę.</p>
+        </div>
+        <div class="infinite-scroll gap-4 px-4">
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Wymodelowałam brzuch w 3 tygodnie! Nie wierzyłam, że bez ćwiczeń można tyle osiągnąć. Cellulit zniknął!"</p>
+                <p class="font-bold">Marta, Rzeszów</p>
+            </div>
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Mój brzuch jest wreszcie płaski. Pozbyłam się 8 cm w biodrach. Polecam każdemu!"</p>
+                <p class="font-bold">Anna, Boguchwała</p>
+            </div>
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Zabiegi BodyLove to magia. Czuć lekkość od razu po wyjściu z salonu."</p>
+                <p class="font-bold">Katarzyna, Rzeszów</p>
+            </div>
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Nigdy nie czułam się tak dobrze we własnym ciele. Spodnie są za luźne!"</p>
+                <p class="font-bold">Monika, Krasne</p>
+            </div>
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Zero cellulitu na udach po 5 zabiegach. To naprawdę działa."</p>
+                <p class="font-bold">Joanna, Tyczyn</p>
+            </div>
+            <div class="glass bg-white/10 p-6 rounded-2xl w-[300px]">
+                <p class="text-sm italic mb-4">"Wymodelowałam brzuch w 3 tygodnie!"</p>
+                <p class="font-bold">Marta, Rzeszów</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems -->
+    <section class="py-20 px-6">
+        <div class="max-w-lg mx-auto">
+            <h3 class="font-sora text-2xl font-extrabold mb-8 text-center uppercase tracking-tight">Próbowałaś już różnych metod, jednak żadna nie pomogła...</h3>
+            <ul class="space-y-4">
+                <li class="glass p-5 rounded-2xl flex items-start gap-4">
+                    <span class="text-brand-red text-xl">✕</span>
+                    <p class="font-medium">Ciężkie i monotonne treningi</p>
+                </li>
+                <li class="glass p-5 rounded-2xl flex items-start gap-4">
+                    <span class="text-brand-red text-xl">✕</span>
+                    <p class="font-medium">Drastyczne diety i głodówki</p>
+                </li>
+                <li class="glass p-5 rounded-2xl flex items-start gap-4">
+                    <span class="text-brand-red text-xl">✕</span>
+                    <p class="font-medium">Wydane setki złotych na nieskuteczne zabiegi</p>
+                </li>
+                <li class="glass p-5 rounded-2xl flex items-start gap-4">
+                    <span class="text-brand-red text-xl">✕</span>
+                    <p class="font-medium">Uciążliwy efekt JOJO</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Description -->
+    <section class="py-20 px-6 bg-white/50">
+        <div class="max-w-lg mx-auto glass p-8 rounded-[40px] shadow-2xl">
+            <h3 class="font-sora text-3xl font-extrabold mb-6 text-center text-brand-dark">BodyLove®</h3>
+            <p class="mb-6 leading-relaxed">Znany jako <strong>"odchudzanie na leżąco"</strong>, to intensywny zabieg modelujący polegający na liftingu całego ciała i redukcji obwodów brzucha, bioder i pośladków.</p>
+            
+            <div class="space-y-6">
+                <div class="border-l-4 border-brand-pink pl-4">
+                    <h4 class="font-bold text-lg mb-1">Woda (70-90% efektu)</h4>
+                    <p class="text-sm">Ubytek 10-15 cm w obwodzie dzięki usunięciu zastoinowej wody i limfy.</p>
+                </div>
+                <div class="border-l-4 border-brand-pink pl-4">
+                    <h4 class="font-bold text-lg mb-1">Toksyny</h4>
+                    <p class="text-sm">Przyspieszenie detoksykacji i transportu produktów przemiany materii.</p>
+                </div>
+                <div class="border-l-4 border-brand-pink pl-4">
+                    <h4 class="font-bold text-lg mb-1">Redukcja Tłuszczu</h4>
+                    <p class="text-sm">Rozmiękczanie tkanki tłuszczowej w newralgicznych miejscach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="py-20 px-6">
+        <div class="max-w-lg mx-auto text-center">
+            <h3 class="font-sora text-2xl font-extrabold mb-4 uppercase">Doskonale Cię rozumiem!</h3>
+            <p class="mb-10 opacity-80">Większość moich podopiecznych zmaga się z tymi samymi problemami.</p>
+            <div class="grid grid-cols-1 gap-4 text-left">
+                <div class="flex items-center gap-4 p-4 glass rounded-2xl">
+                    <span class="text-green-500 font-bold">✔</span>
+                    <p>Redukcja <strong>-13/22 cm</strong> po 1. wizycie</p>
+                </div>
+                <div class="flex items-center gap-4 p-4 glass rounded-2xl">
+                    <span class="text-green-500 font-bold">✔</span>
+                    <p>Brak efektu jo-jo</p>
+                </div>
+                <div class="flex items-center gap-4 p-4 glass rounded-2xl">
+                    <span class="text-green-500 font-bold">✔</span>
+                    <p>Pozbycie się zastojów limfatycznych</p>
+                </div>
+                <div class="flex items-center gap-4 p-4 glass rounded-2xl">
+                    <span class="text-green-500 font-bold">✔</span>
+                    <p>Poprawa jędrności i redukcja cellulitu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="kontakt" class="py-20 px-6 relative">
+        <div class="max-w-md mx-auto glass p-8 rounded-[40px] shadow-2xl relative overflow-hidden">
+            <div id="form-container">
+                <h3 class="font-sora text-2xl font-extrabold mb-2 text-center">Zacznij swoją metamorfozę!</h3>
+                <p class="text-sm text-center mb-8 opacity-70">Wypełnij krótki formularz. Oddzwonię w ciągu 24 godzin.</p>
+                <form id="leadForm" class="space-y-4">
+                    <input type="text" id="name" placeholder="Imię" required class="w-full p-4 rounded-2xl bg-white/50 border border-white/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pink transition-all">
+                    <input type="tel" id="phone" placeholder="Aktualny numer telefonu" required class="w-full p-4 rounded-2xl bg-white/50 border border-white/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pink transition-all">
+                    <input type="email" id="email" placeholder="Aktualny e-mail" required class="w-full p-4 rounded-2xl bg-white/50 border border-white/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pink transition-all">
+                    <div class="flex items-start gap-3 py-2 text-xs opacity-70">
+                        <input type="checkbox" id="consent" required class="mt-1">
+                        <label for="consent">Zgadzam się na przetwarzanie moich danych zgodnie z <a href="https://docs.google.com/document/d/1brKCo1XwqYURkgpqkBtQBj0V5N4nvP1gLHJ2zDv3sTM/edit?tab=t.0#heading=h.fo3fxkmivocb" target="_blank" class="underline">polityką prywatności</a>.</label>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full bg-brand-dark text-white font-sora font-bold py-5 rounded-2xl shadow-xl hover:opacity-90 transition-all uppercase tracking-widest mt-4">
+                        Zapisz mnie na listę
+                    </button>
+                </form>
+            </div>
+            <div id="success-message" class="hidden text-center py-10 animate-fade-in">
+                <div class="text-5xl mb-4">✨</div>
+                <h3 class="text-2xl font-bold mb-4 font-sora">Dziękuje Gotowe!</h3>
+                <p class="mb-6">Skontaktuje się z Tobą w ciągu 24h od wysłania zgłoszenia. Proszę zapisz mój numer tel. <br><br> <strong>504 143 193</strong><br><br> Do usłyszenia Katarzyna :)</p>
+                <button onclick="location.reload()" class="text-xs underline opacity-50 uppercase">Wróć</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6">
+        <h3 class="font-sora text-3xl font-extrabold text-center mb-10 text-brand-dark">Pytania i odpowiedzi</h3>
+        <div class="max-w-lg mx-auto space-y-4">
+            <details class="glass rounded-2xl overflow-hidden group">
+                <summary class="p-6 font-bold cursor-pointer flex justify-between items-center text-brand-dark">
+                    Czy zabieg jest bolesny?
+                    <span class="transition-transform group-open:rotate-180">▼</span>
+                </summary>
+                <div class="px-6 pb-6 text-sm opacity-80">Zabieg jest całkowicie bezbolesny i nieinwazyjny. To chwila głębokiego relaksu.</div>
+            </details>
+            <details class="glass rounded-2xl overflow-hidden group">
+                <summary class="p-6 font-bold cursor-pointer flex justify-between items-center text-brand-dark">
+                    Kiedy będzie widoczny pierwszy efekt?
+                    <span class="transition-transform group-open:rotate-180">▼</span>
+                </summary>
+                <div class="px-6 pb-6 text-sm opacity-80">Pierwsze efekty w postaci spadku obwodów widać od razu po wyjściu z gabinetu.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- About / Footer - UPDATED WITH USER PHOTO -->
+    <footer class="py-20 px-6 bg-white/40">
+        <div class="max-w-lg mx-auto text-center">
+            <!-- Footer Photo - UPDATED -->
+            <img src="https://i.imgur.com/vHq9364.jpeg" class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl border-4 border-white object-cover" alt="Katarzyna Lachowicz">
+            <h3 class="font-sora text-2xl font-bold mb-4 text-brand-dark">O nas</h3>
+            <p class="mb-8 opacity-80 italic">Jesteśmy specjalistami od piękna i pewności siebie. Wykonaliśmy już ponad <span id="counter" class="font-bold text-2xl text-brand-dark">0</span> metamorfoz!</p>
+            
+            <div class="space-y-2 mb-10 text-sm">
+                <p class="font-bold">Kreatywny Projekt Piękna</p>
+                <p>ul. Niedźwiedzia 4ac, Rzeszów, Poland</p>
+                <p>+48 504 143 193</p>
+                <p>kreatywnyprojektpiekna@gmail.com</p>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-10">
+                <a href="https://www.instagram.com/katarzyna.lachowicz_bodylove/" target="_blank" class="glass p-3 rounded-full hover:bg-brand-pink transition-colors text-brand-dark">IG</a>
+                <a href="https://www.facebook.com/profile.php?id=61583990182773" target="_blank" class="glass p-3 rounded-full hover:bg-brand-pink transition-colors text-brand-dark">FB</a>
+                <a href="https://booksy.com/pl-pl/280933_body-bliss-modelowanie-sylwetki-oraz-masaze_masaz_12680_bielsko-biala" target="_blank" class="glass p-3 rounded-full hover:bg-brand-pink transition-colors text-brand-dark">Bo</a>
+            </div>
+            
+            <p class="text-[10px] opacity-40 uppercase tracking-widest">© 2024 Kreatywny Projekt Piękna. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToContact() {
+            document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const counter = document.getElementById('counter');
+        let count = 0;
+        const target = 145;
+        const speed = 20;
+
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                const updateCount = () => {
+                    if (count < target) {
+                        count++;
+                        counter.innerText = count + "+";
+                        setTimeout(updateCount, speed);
+                    }
+                };
+                updateCount();
+                observer.unobserve(entries[0].target);
+            }
+        });
+        observer.observe(counter);
+
+        const form = document.getElementById('leadForm');
+        const formContainer = document.getElementById('form-container');
+        const successMessage = document.getElementById('success-message');
+        const webhookUrl = 'https://hook.eu2.make.com/lx664pbko3jz2ncbvpg4h34oz5y6l8aa';
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = 'Wysyłanie...';
+
+            const now = new Date();
+            const dateStr = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
+
+            const payload = {
+                date: dateStr,
+                name: document.getElementById('name').value,
+                tel: document.getElementById('phone').value,
+                mail: document.getElementById('email').value
+            };
+
+            try {
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Lead');
+                }
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                alert('Wystąpił błąd przy wysyłaniu. Prosimy o kontakt telefoniczny!');
+                btn.disabled = false;
+                btn.innerText = 'Zapisz mnie na listę';
+            }
+        });
+    </script>
+</body>
+</html>
